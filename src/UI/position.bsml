@@ -1,0 +1,14 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+  <settings-container>
+    <horizontal pref-width='90'>
+      <text text='Drag the example panel by the bar on its left edge' align='Center'/>
+    </horizontal>
+    <increment-setting text='Left / right' value='x' min='-20' max='20' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Height' value='y' min='-5' max='15' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Distance' value='z' min='-10' max='30' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Turn' value='turn' min='-180' max='180' increment='2' formatter='degrees' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Tilt' value='tilt' min='-90' max='90' increment='2' formatter='degrees' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Size' value='size' min='30' max='300' increment='10' integer-only='true' formatter='percent' apply-on-change='true' get-event='refresh'/>
+    <button text='Reset position' on-click='reset-position'/>
+  </settings-container>
+</bg>

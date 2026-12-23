@@ -1,0 +1,28 @@
+<bg xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='https://monkeymanboy.github.io/BSML-Docs/ https://raw.githubusercontent.com/monkeymanboy/BSML-Docs/gh-pages/BSMLSchema.xsd'>
+  <settings-container>
+    <bool-setting text='Enabled' value='enabled' apply-on-change='true' get-event='refresh' hover-hint='Show the live leaderboard while you play'/>
+    <bool-setting text='Show preview' value='preview' apply-on-change='true' get-event='refresh' hover-hint='Shows an example panel where it will be in songs. Grab the bar on its left edge to move it.'/>
+    <list-setting text='Leaderboard' value='board' choices='board-choices' apply-on-change='true' get-event='refresh' hover-hint='Match side panel: uses ScoreSaber or BeatLeader, whichever is selected next to the song list'/>
+    <list-setting text='Players' value='scope' choices='scope-choices' apply-on-change='true' get-event='refresh' hover-hint='ScoreSaber has no friends board, so it shows Global when Friends is picked'/>
+    <list-setting text='Rank me by' value='compare' choices='compare-choices' apply-on-change='true' get-event='refresh' hover-hint='Points so far: start last and climb. On pace for: where you finish if you keep this accuracy.'/>
+    <increment-setting text='Rows' value='rows' min='3' max='15' increment='1' integer-only='true' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Always show top' value='top-rows' min='0' max='10' increment='1' integer-only='true' apply-on-change='true' get-event='refresh' hover-hint='How many of the best players stay on screen'/>
+    <bool-setting text='Title with rank' value='header' apply-on-change='true' get-event='refresh'/>
+    <bool-setting text='Accuracy' value='accuracy' apply-on-change='true' get-event='refresh'/>
+    <bool-setting text='PP' value='pp' apply-on-change='true' get-event='refresh'/>
+    <bool-setting text='Modifiers' value='modifiers' apply-on-change='true' get-event='refresh'/>
+    <bool-setting text='Lines between rows' value='lines' apply-on-change='true' get-event='refresh'/>
+    <bool-setting text='Slanted text' value='italic' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Dark background' value='background' min='0' max='100' increment='10' integer-only='true' formatter='percent' apply-on-change='true' get-event='refresh'/>
+    <color-setting text='My color' value='my-color' apply-on-change='true' get-event='refresh'/>
+    <color-setting text='Text color' value='text-color' apply-on-change='true' get-event='refresh'/>
+    <color-setting text='Accuracy color' value='accuracy-color' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Size' value='size' min='30' max='300' increment='10' integer-only='true' formatter='percent' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Left / right' value='x' min='-20' max='20' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Height' value='y' min='-5' max='15' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Distance' value='z' min='-10' max='30' increment='0.1' formatter='meters' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Turn' value='turn' min='-180' max='180' increment='2' formatter='degrees' apply-on-change='true' get-event='refresh'/>
+    <increment-setting text='Tilt' value='tilt' min='-90' max='90' increment='2' formatter='degrees' apply-on-change='true' get-event='refresh'/>
+    <button text='Reset position' on-click='reset-position'/>
+  </settings-container>
+</bg>
