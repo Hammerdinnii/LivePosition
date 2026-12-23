@@ -4,7 +4,7 @@
     <LangVersion>9</LangVersion>
     <AssemblyName>LivePosition</AssemblyName>
     <RootNamespace>LivePosition</RootNamespace>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Authors>Hammerdinnii</Authors>
     <Company>Hammerdinnii</Company>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
@@ -13,6 +13,11 @@
     <BeatSaberDir Condition="'$(BeatSaberDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Beat Saber</BeatSaberDir>
     <PluginRefs Condition="'$(PluginRefs)' == ''">$(BeatSaberDir)\Plugins</PluginRefs>
     <Managed>$(BeatSaberDir)\Beat Saber_Data\Managed</Managed>
+    <Manifest>manifest-1.39.1.json</Manifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(Managed)\BeatSaber.ViewSystem.dll')">
+    <DefineConstants>$(DefineConstants);BEAT_SABER_1_29</DefineConstants>
+    <Manifest>manifest-1.29.1.json</Manifest>
   </PropertyGroup>
   <ItemGroup>
     <GameRef Include="Main;GameplayCore;BeatmapCore;HMLib;HMUI;IPA.Loader;Zenject;Zenject-usage;Unity.TextMeshPro;UnityEngine;UnityEngine.CoreModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;System.Net.Http" />
@@ -20,8 +25,12 @@
     <Reference Include="Newtonsoft.Json" HintPath="$(BeatSaberDir)\Libs\Newtonsoft.Json.dll" Private="false" />
     <Reference Include="BSML" HintPath="$(PluginRefs)\BSML.dll" Private="false" />
     <Reference Include="SiraUtil" HintPath="$(PluginRefs)\SiraUtil.dll" Private="false" />
-    <EmbeddedResource Include="manifest.json" LogicalName="LivePosition.manifest.json" />
+    <EmbeddedResource Include="$(Manifest)" LogicalName="LivePosition.manifest.json" />
     <EmbeddedResource Include="UI\settings.bsml" LogicalName="LivePosition.UI.settings.bsml" />
     <EmbeddedResource Include="UI\position.bsml" LogicalName="LivePosition.UI.position.bsml" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('$(Managed)\BeatSaber.ViewSystem.dll')">
+    <NewerRef Include="BeatSaber.ViewSystem;BGLib.AppFlow;BGLib.UnityExtension;DataModels;Interactable;netstandard" />
+    <Reference Include="@(NewerRef)" HintPath="$(Managed)\%(Identity).dll" Private="false" />
   </ItemGroup>
 </Project>

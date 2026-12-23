@@ -3,7 +3,7 @@
   "id": "LivePosition",
   "name": "LivePosition",
   "author": "Hammerdinnii",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Shows your live position on the ScoreSaber and BeatLeader leaderboards while you play.",
   "gameVersion": "1.29.1",
   "dependsOn": {

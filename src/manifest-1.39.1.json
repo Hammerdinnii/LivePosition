@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "LivePosition",
+  "name": "LivePosition",
+  "author": "Hammerdinnii",
+  "version": "1.4.0",
+  "description": "Shows your live position on the ScoreSaber and BeatLeader leaderboards while you play.",
+  "gameVersion": "1.39.1",
+  "dependsOn": {
+    "BSIPA": "^4.3.0",
+    "BeatSaberMarkupLanguage": "^1.12.0",
+    "SiraUtil": "^3.1.0"
+  },
+  "loadBefore": [ "LiveLeaderboard" ],
+  "conflictsWith": {
+    "LiveLeaderboard": "^1.0.0"
+  }
+}

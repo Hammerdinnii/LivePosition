@@ -19,7 +19,7 @@ namespace LivePosition.Core
             if (handler.SupportsAutomaticDecompression)
                 handler.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
             var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(12) };
-            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "LivePosition/1.3.0");
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "LivePosition/1.4.0");
             return client;
         }
 

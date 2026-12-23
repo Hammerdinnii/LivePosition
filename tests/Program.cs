@@ -106,6 +106,28 @@ static class Program
         Check(MapKey.FromLevelId("custom_level_" + new string('a', 40) + " WIP", 4, "Standard") == null && MapKey.FromLevelId("BeatSaber", 4, "Standard") == null, "WIP and built-in songs skipped");
     }
 
+    static void GameVersions()
+    {
+        const string hash = "ab545725e837496295bb5c0321f63044d77a958c";
+        foreach (var (key, mode) in new (object, string)[]
+        {
+            (new Beat139.BeatmapKey { levelId = "custom_level_" + hash, difficulty = Beat139.Difficulty.ExpertPlus, beatmapCharacteristic = new Beat139.CharacteristicSO() }, "OneSaber"),
+            (new Beat142.BeatmapKey { levelId = "custom_level_" + hash, difficulty = Beat139.Difficulty.ExpertPlus, beatmapCharacteristic = new Beat139.CharacteristicSO() }, "OneSaber"),
+            (new Beat146.BeatmapKey { levelId = "custom_level_" + hash, difficulty = Beat139.Difficulty.ExpertPlus, characteristic = BeatmapCharacteristic.Degree90 }, "90Degree"),
+            (new Beat146.BeatmapKey { levelId = "custom_level_" + hash, difficulty = Beat139.Difficulty.ExpertPlus, characteristic = BeatmapCharacteristic.Standard }, "Standard"),
+            (new Beat146Plain.BeatmapKey { levelId = "custom_level_" + hash, difficulty = Beat139.Difficulty.ExpertPlus, characteristic = Beat146Plain.Mode.Degree360 }, "360Degree")
+        })
+        {
+            var map = GameReader.Map(new Beat139.Setup { beatmapKey = key });
+            Check(map != null && map.Hash == hash.ToUpperInvariant() && map.Difficulty == 4 && map.Mode == mode, $"map from {key.GetType()}: {map?.Mode}");
+        }
+        Check(GameReader.Map(new Beat139.Setup { beatmapKey = new Beat139.BeatmapKey { levelId = "BeatSaber" } }) == null && GameReader.Map(new object()) == null, "built-in songs have no board");
+        Check(GameReader.Artist(new Beat139.Setup()) == "Rokina" && GameReader.Artist(new object()) == null, "artist");
+        Check(GameReader.PlayerAsync(new Beat139.SteamUsers()).Result is string[] a && a[0] == "7656" && a[1] == "Syn", "player before 1.42");
+        Check(GameReader.PlayerAsync(new Beat142.SteamPlatform()).Result is string[] b && b[0] == "7656" && b[1] == "Syn", "player from 1.42");
+        Check(GameReader.PlayerAsync(null).Result == null && GameReader.PlayerAsync(new object()).Result == null, "no player");
+    }
+
     static void Replays()
     {
         var rng = new Random(11);
@@ -130,12 +152,15 @@ static class Program
         Check(!ReplayReader.FromBeatLeader(null, out _, out _, out _) && !ReplayReader.FromBeatLeader(bl, out _, out _, out _), "BeatLeader: not a replay");
         FakeBeatLeader.ReplayerLauncher.Start(new FakeBeatLeader.Player { id = "42", name = "Syn" });
         Check(ReplayReader.FromBeatLeader(bl, out var id, out var name, out var used) && id == "42" && name == "Syn" && (string)used == "FS", $"BeatLeader replay: {id} {name}");
+        FakeNewBeatLeader.ReplayerLauncher.Start("43", "Cerret");
+        Check(ReplayReader.FromBeatLeader(typeof(FakeNewBeatLeader.ReplayerLauncher), out id, out name, out used) && id == "43" && name == "Cerret" && (string)used == "SF", $"BeatLeader replay, newer layout: {id} {name}");
         FakeBeatLeader.ReplayerLauncher.Start(null);
         Check(ReplayReader.FromBeatLeader(bl, out id, out name, out _) && name == null, "BeatLeader replay without player info");
         Check(!ReplayReader.FromScoreSaber(null, out _) && !ReplayReader.FromScoreSaber(typeof(OldScoreSaber), out _) && !ReplayReader.FromScoreSaber(typeof(NewScoreSaber), out _), "ScoreSaber: not a replay");
         OldScoreSaber.Start("Syn"); NewScoreSaber.Start("Syn");
         Check(ReplayReader.FromScoreSaber(typeof(OldScoreSaber), out name) && name == "Syn", "ScoreSaber replay, older layout");
         Check(ReplayReader.FromScoreSaber(typeof(NewScoreSaber), out name) && name == "Syn", "ScoreSaber replay, newer layout");
+        GameVersions();
         Check(ReplayReader.FromBanner("REPLAY MODE - Watching Syn play Rokina - Icicle Stinger (Expert+)", "Rokina") == "Syn", "banner");
         Check(ReplayReader.FromBanner("REPLAY MODE - Watching I play maps play Rokina - Icicle Stinger (Expert+)", "Rokina") == "I play maps", "banner with 'play' in the name");
         Check(ReplayReader.FromBanner("Something else", "Rokina") == null && ReplayReader.FromBanner(null, "Rokina") == null, "no banner");

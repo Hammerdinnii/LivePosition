@@ -1,5 +1,4 @@
 using System;
-using BeatSaberMarkupLanguage.MenuButtons;
 using IPA;
 using IPA.Config;
 using IPA.Config.Stores;
@@ -29,8 +28,7 @@ namespace LivePosition
         }
 
         [OnStart]
-        public void OnStart() => MenuButtons.instance.RegisterButton(
-            new MenuButton("LivePosition", "Move the live leaderboard you see in songs", SettingsController.OpenPositionPage));
+        public void OnStart() => GameVersion.GameStarted();
 
         private static PluginConfig LoadSettings(IPAConfig config)
         {

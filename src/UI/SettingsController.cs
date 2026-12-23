@@ -28,11 +28,13 @@ namespace LivePosition.UI
         {
             _active = this;
             _page = new PositionPage(PageMoved, PageOpened, PageClosed);
+            PlayerIdentity.Connect(_container);
             _ = PlayerIdentity.LoadAsync();
             SidePanel.Connect(_container);
             try { PanelView.NoGlow = Utilities.ImageResources.NoGlowMat; }
             catch (Exception e) { Plugin.Log.Warn("Lines and background may glow: " + e.Message); }
-            GameplaySetup.instance.AddTab(TabName, "LivePosition.UI.settings.bsml", this, MenuType.All);
+            GameVersion.MenuStarted();
+            GameVersion.Tabs.AddTab(TabName, "LivePosition.UI.settings.bsml", this, MenuType.All);
         }
 
         public void Tick() => _preview?.FollowSidePanel();
@@ -43,7 +45,7 @@ namespace LivePosition.UI
             _preview = null;
             _page?.Dispose();
             if (_active == this) _active = null;
-            if (GameplaySetup.IsSingletonAvailable) GameplaySetup.instance.RemoveTab(TabName);
+            GameVersion.RemoveTab(TabName);
         }
 
         internal static void OpenPositionPage()

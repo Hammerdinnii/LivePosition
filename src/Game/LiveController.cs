@@ -19,6 +19,7 @@ namespace LivePosition.Game
         [InjectOptional] private readonly IScoreController _score = null;
         [InjectOptional] private readonly GameplayCoreSceneSetupData _setup = null;
         [InjectOptional] private readonly IGameEnergyCounter _energy = null;
+        [InjectOptional] private readonly IReadonlyBeatmapData _beatmap = null;
 
         private readonly List<RankTracker> _trackers = new List<RankTracker>();
         private readonly List<BoardRow> _rows = new List<BoardRow>();
@@ -50,16 +51,14 @@ namespace LivePosition.Game
                     return;
                 }
 
-                var map = _setup.difficultyBeatmap;
-                var key = MapKey.FromLevelId(map.level.levelID, (int)map.difficulty,
-                    map.parentDifficultyBeatmapSet.beatmapCharacteristic.serializedName);
+                var key = GameVersion.Map(_setup);
                 if (key == null)
                 {
                     Plugin.Log.Info("Not shown: built-in and work-in-progress songs have no online leaderboard.");
                     return;
                 }
 
-                var beatmap = _setup.transformedBeatmapData;
+                var beatmap = _beatmap ?? Reflect.Read(_setup, "transformedBeatmapData") as IReadonlyBeatmapData;
                 if (beatmap != null) _mapMax = ScoreModel.ComputeMaxMultipliedScoreForBeatmap(beatmap);
 
                 var board = SidePanel.Resolve(PluginConfig.Instance.Leaderboard);
@@ -68,7 +67,7 @@ namespace LivePosition.Game
                 bool replay = ReplayWatcher.TryGetPlayer(out var replayId, out var replayName, out var replayModifiers);
                 _modifiers = ReplayWatcher.ShortNames(replayModifiers ?? _setup.gameplayModifiers);
                 _modifiersFailed = _modifiers + ",NF";
-                _artist = map.level.songAuthorName;
+                _artist = GameVersion.Artist(_setup);
 
                 await Task.WhenAny(PlayerIdentity.LoadAsync(), Task.Delay(1500));
                 if (_disposed) return;

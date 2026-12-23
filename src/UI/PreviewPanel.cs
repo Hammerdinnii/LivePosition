@@ -106,7 +106,7 @@ namespace LivePosition.UI
         {
             if (_screen == null) return;
             _screen.HandleReleased -= OnReleased;
-            if (_screen.screenMover != null) UnityEngine.Object.Destroy(_screen.screenMover);
+            GameVersion.StopDragging(_screen);
             UnityEngine.Object.Destroy(_screen.gameObject);
         }
     }

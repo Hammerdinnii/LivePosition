@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using BeatSaberMarkupLanguage;
 using HMUI;
+using LivePosition.Game;
 
 namespace LivePosition.UI
 {
@@ -73,7 +74,7 @@ namespace LivePosition.UI
         protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
         {
             if (firstActivation)
-                BSMLParser.instance.Parse(Utilities.GetResourceContent(Assembly.GetExecutingAssembly(), "LivePosition.UI.position.bsml"), gameObject, Host);
+                GameVersion.Parser.Parse(Utilities.GetResourceContent(Assembly.GetExecutingAssembly(), "LivePosition.UI.position.bsml"), gameObject, Host);
             else
                 Host.Refresh();
         }
