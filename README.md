@@ -4,6 +4,18 @@ A Beat Saber 1.29.1 mod that shows your live position on the ScoreSaber or BeatL
 
 Made by Hammerdinnii.
 
+![The live leaderboard during a song](images/in-song.webp)
+
+## Screenshots
+
+The LivePosition page in the main menu, where you move the panel:
+
+![The LivePosition page with the position settings](images/position-page.webp)
+
+The example panel up close. Drag it by the white bar:
+
+![The example panel with the white bar on its left](images/panel.webp)
+
 ## Install
 
 1. You need a modded game with **BSIPA**, **BeatSaberMarkupLanguage (BSML)** and **SiraUtil**.
